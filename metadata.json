@@ -1,0 +1,6 @@
+{
+  "name": "Shubh Lagna — Gujarati Digital Kankotri",
+  "description": "Royal interactive Gujarati digital wedding invitation (Kankotri) with animated palace gate reveal, scratch-to-reveal wedding date, countdown timer, ceremony color swatches, WhatsApp RSVP, and live URL-hash customizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
