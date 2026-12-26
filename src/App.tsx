@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, DoorOpen, Film, Share2 } from 'lucide-react';
+import { ChevronDown, DoorOpen, Film, Pencil, Share2 } from 'lucide-react';
 import { BlessingsWall } from './components/BlessingsWall';
 import { CinematicIntro } from './components/CinematicIntro';
 import { CountdownSection } from './components/CountdownSection';
 import { CoupleHeroPoster } from './components/CoupleHeroPoster';
+import { CreatorModal } from './components/CreatorModal';
 import { EventsSection } from './components/EventsSection';
 import { MusicPlayerControl } from './components/MusicPlayerControl';
 import { OpeningGate } from './components/OpeningGate';
@@ -20,6 +21,7 @@ import {
   buildShareUrl,
   decodeInvitation,
   DEFAULT_GUJARATI_INVITATION,
+  encodeInvitation,
   getDefaultBlessings,
   getMonogram,
   type BlessingItem,
@@ -77,10 +79,21 @@ export default function App() {
   const [customBlessings, setCustomBlessings] = useState<BlessingItem[]>(loadSavedBlessings);
   const [musicSettings, setMusicSettings] = useState<MusicSettings>(loadMusicSettings);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const synthRef = useRef<AmbientSynthHandle | null>(null);
+
+  const handleDataChange = useCallback((next: InvitationData) => {
+    setData(next);
+    try {
+      const encoded = encodeInvitation(next);
+      window.history.replaceState(null, '', `#c=${encoded}`);
+    } catch {
+      // ignore history errors
+    }
+  }, []);
 
   const theme = THEME_MAP[data.th];
   const monogram = useMemo(() => getMonogram(data), [data]);
@@ -408,12 +421,28 @@ export default function App() {
         />
       )}
 
-      {/* Quiet Top-Right Utility Controls (NO Create/Edit button as requested) */}
+      {/* Quiet Top-Right Utility Controls (subtle Edit + Replay + Share) */}
       {stage === 'card' && (
         <nav
           aria-label="કંકોત્રી ક્રિયાઓ"
-          className="fixed top-3 right-3 sm:top-4 sm:right-5 z-40 flex items-center gap-2"
+          className="fixed top-3 right-3 sm:top-4 sm:right-5 z-40 flex items-center gap-1.5 sm:gap-2"
         >
+          <button
+            type="button"
+            onClick={() => setEditorOpen(true)}
+            aria-label="કંકોત્રી સુધારો"
+            title="વિગતો સુધારો (Customize / Edit)"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-transform hover:scale-105 active:scale-95"
+            style={{
+              backgroundColor: 'rgba(252, 248, 241, 0.94)',
+              borderColor: 'var(--theme-gold)',
+              color: 'var(--theme-primary-deep)',
+              boxShadow: '0 6px 18px rgba(0,0,0,0.22)',
+            }}
+          >
+            <Pencil className="h-4 w-4" aria-hidden="true" />
+          </button>
+
           <button
             type="button"
             onClick={() => setStage('gate')}
@@ -450,7 +479,7 @@ export default function App() {
             type="button"
             onClick={handleShare}
             aria-label="કંકોત્રીની લિંક શેર કરો"
-            className="flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-[#fcf8f1] transition-transform hover:scale-105 active:scale-95 whitespace-nowrap shrink-0"
+            className="flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3 sm:px-3.5 text-xs font-semibold text-[#fcf8f1] transition-transform hover:scale-105 active:scale-95 whitespace-nowrap shrink-0"
             style={{
               backgroundColor: 'var(--theme-primary)',
               border: '1px solid var(--theme-gold-bright)',
@@ -698,6 +727,15 @@ export default function App() {
           </footer>
         </main>
       </div>
+
+      {/* Hidden Creator / Editor Modal */}
+      <CreatorModal
+        open={editorOpen}
+        data={data}
+        onChange={handleDataChange}
+        onClose={() => setEditorOpen(false)}
+        onNotify={showToast}
+      />
 
       {/* Toast Confirmation */}
       <div

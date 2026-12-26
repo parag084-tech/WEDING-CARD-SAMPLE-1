@@ -115,6 +115,22 @@ export function EventsSection({ events }: EventsSectionProps) {
                   </p>
                 )}
 
+                {ev.c && ev.c.length > 0 && (
+                  <div
+                    aria-label="પ્રસંગના રંગો"
+                    className="mt-3.5 flex items-center justify-center gap-2"
+                  >
+                    {ev.c.map((hex, cIdx) => (
+                      <span
+                        key={`${hex}-${cIdx}`}
+                        title={hex}
+                        className="block h-6 w-6 rounded-full border-2 border-[#fcf8f1] shadow-sm ring-1 ring-black/15"
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </div>
+                )}
+
                 <HairlineDivider className="mt-4" />
               </div>
             </article>

@@ -1,5 +1,22 @@
 import type { ThemeKey } from '../types/invitation';
 
+import couple3dHeroImg from '../assets/images/couple_3d_hero_1798271651984.jpg';
+import doorEmeraldImg from '../assets/images/door_emerald_1798269245919.jpg';
+import doorMaroonImg from '../assets/images/door_maroon_1798269245516.jpg';
+import doorRaniImg from '../assets/images/door_rani_1798269242266.jpg';
+import event3dHaldiImg from '../assets/images/event_3d_haldi_1798271654965.jpg';
+import event3dMehendiImg from '../assets/images/event_3d_mehendi_1798271653465.jpg';
+import event3dSangeetImg from '../assets/images/event_3d_sangeet_1798271657068.jpg';
+import event3dShaadiImg from '../assets/images/event_3d_shaadi_1798271655234.jpg';
+import ganeshCrestImg from '../assets/images/ganesh_crest_1798269244618.jpg';
+import introCoupleImg from '../assets/images/intro_couple_mandap_1798270903863.jpg';
+import introGaneshImg from '../assets/images/intro_ganesh_card_1798270904408.jpg';
+import storyChaiImg from '../assets/images/story_chai_sunset_1798270905420.jpg';
+import storyGarbaImg from '../assets/images/story_garba_dance_1798270902749.jpg';
+import storyGathbandhanImg from '../assets/images/story_gathbandhan_1798270903329.jpg';
+import storyKiteImg from '../assets/images/story_kite_terrace_1798270904801.jpg';
+import venueCourtyardImg from '../assets/images/venue_courtyard_1798269247895.jpg';
+
 export interface ThemeMeta {
   key: ThemeKey;
   labelGu: string;
@@ -10,27 +27,26 @@ export interface ThemeMeta {
   petalColors: string[];
 }
 
-export const GANESH_CREST_IMAGE = '/src/assets/images/ganesh_crest_1798269244618.jpg';
-export const DEFAULT_VENUE_IMAGE = '/src/assets/images/venue_courtyard_1798269247895.jpg';
+export const GANESH_CREST_IMAGE = ganeshCrestImg;
+export const DEFAULT_VENUE_IMAGE = venueCourtyardImg;
 
-export const INTRO_GANESH_IMAGE = '/src/assets/images/intro_ganesh_card_1798270904408.jpg';
-export const INTRO_COUPLE_IMAGE = '/src/assets/images/intro_couple_mandap_1798270903863.jpg';
+export const INTRO_GANESH_IMAGE = introGaneshImg;
+export const INTRO_COUPLE_IMAGE = introCoupleImg;
 
 export const STORY_IMAGES = {
-  kite: '/src/assets/images/story_kite_terrace_1798270904801.jpg',
-  garba: '/src/assets/images/story_garba_dance_1798270902749.jpg',
-  chai: '/src/assets/images/story_chai_sunset_1798270905420.jpg',
-  gathbandhan: '/src/assets/images/story_gathbandhan_1798270903329.jpg',
+  kite: storyKiteImg,
+  garba: storyGarbaImg,
+  chai: storyChaiImg,
+  gathbandhan: storyGathbandhanImg,
 };
 
-export const COUPLE_3D_HERO_IMAGE =
-  '/src/assets/images/couple_3d_hero_1798271651984.jpg';
+export const COUPLE_3D_HERO_IMAGE = couple3dHeroImg;
 
 export const EVENT_3D_IMAGES = {
-  haldi: '/src/assets/images/event_3d_haldi_1798271654965.jpg',
-  mehendi: '/src/assets/images/event_3d_mehendi_1798271653465.jpg',
-  sangeet: '/src/assets/images/event_3d_sangeet_1798271657068.jpg',
-  shaadi: '/src/assets/images/event_3d_shaadi_1798271655234.jpg',
+  haldi: event3dHaldiImg,
+  mehendi: event3dMehendiImg,
+  sangeet: event3dSangeetImg,
+  shaadi: event3dShaadiImg,
 };
 
 /**
@@ -56,7 +72,7 @@ export const THEME_MAP: Record<ThemeKey, ThemeMeta> = {
     subtitleGu: 'શાહી ગુલાબી અને સોનેરી',
     swatch: '#a61c5c',
     secondarySwatch: '#c69a3f',
-    doorImage: '/src/assets/images/door_rani_1798269242266.jpg',
+    doorImage: doorRaniImg,
     petalColors: ['#e06c9f', '#f4b5c9', '#e5a93b'],
   },
   emerald: {
@@ -65,7 +81,7 @@ export const THEME_MAP: Record<ThemeKey, ThemeMeta> = {
     subtitleGu: 'પન્ના લીલો અને સોનેરી',
     swatch: '#0f5c43',
     secondarySwatch: '#c8a24a',
-    doorImage: '/src/assets/images/door_emerald_1798269245919.jpg',
+    doorImage: doorEmeraldImg,
     petalColors: ['#e6f2ed', '#f2cf7e', '#d6e8d4'],
   },
   'royal-maroon': {
@@ -74,7 +90,7 @@ export const THEME_MAP: Record<ThemeKey, ThemeMeta> = {
     subtitleGu: 'ઘેરો મરૂન અને કસુંબલ',
     swatch: '#7a1c24',
     secondarySwatch: '#c99d43',
-    doorImage: '/src/assets/images/door_maroon_1798269245516.jpg',
+    doorImage: doorMaroonImg,
     petalColors: ['#a62c38', '#e5a93b', '#e0919a'],
   },
 };
